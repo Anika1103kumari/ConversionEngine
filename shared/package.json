@@ -1,0 +1,18 @@
+{
+  "name": "@project/shared",
+  "version": "1.0.0",
+  "description": "Shared business logic for currency conversion engine",
+  "main": "index.ts",
+  "types": "index.ts",
+  "scripts": {},
+  "dependencies": {
+    "decimal.js": "^10.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,419 @@
+/* App Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  /* Removed max-height constraint - allows dropdowns to escape parent */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1rem;
+  /* Removed overflow-y: auto - let browser handle scrolling naturally */
+  overflow-x: hidden;
+  position: relative;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  margin-top: 1rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+.app-main {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+  position: relative;
+  overflow: visible;
+  margin-bottom: 1rem;
+}
+
+.conversion-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  /* Ensure form doesn't constrain dropdowns */
+  position: relative;
+  overflow: visible; /* Allow dropdowns to overflow form boundaries */
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-field,
+.select-field {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background: white;
+  color: #333;
+  width: 100%;
+}
+
+.input-field::placeholder {
+  color: #999;
+  opacity: 1;
+}
+
+.input-field::-webkit-input-placeholder {
+  color: #999;
+}
+
+.input-field::-moz-placeholder {
+  color: #999;
+  opacity: 1;
+}
+
+.input-field:-ms-input-placeholder {
+  color: #999;
+}
+
+/* Ensure form doesn't overflow on small screens */
+.conversion-form {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: visible;
+  position: relative;
+}
+
+/* Prevent form from causing viewport overflow */
+.form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Better mobile dropdown handling */
+@media (max-width: 640px) {
+  .select-field {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+.input-field:focus,
+.select-field:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.input-field {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.form-row .form-group {
+  flex: 1;
+  min-width: 0; /* Prevent flex items from overflowing */
+}
+
+.form-row .select-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.swap-button {
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  width: 48px;
+  height: 48px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-bottom: 0.5rem;
+}
+
+.swap-button:hover {
+  background: #5568d3;
+  transform: rotate(180deg);
+}
+
+.swap-button:active {
+  transform: rotate(180deg) scale(0.95);
+}
+
+.error-message {
+  background: #fee;
+  color: #c33;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #fcc;
+  font-weight: 500;
+}
+
+.loading-message {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #90caf9;
+  font-weight: 500;
+  text-align: center;
+}
+
+.input-field:disabled,
+.select-field:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f5f5f5;
+}
+
+.swap-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.result-container {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1.5rem;
+  border: 2px solid #e9ecef;
+  margin-top: 0.5rem;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-label {
+  font-weight: 600;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.result-value {
+  font-weight: 700;
+  color: #333;
+  font-size: 1.1rem;
+  text-align: right;
+  word-break: break-word;
+}
+
+.result-footer {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e9ecef;
+  text-align: center;
+}
+
+.update-indicator {
+  font-size: 0.75rem;
+  color: #999;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.update-indicator::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4caf50;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Smooth transitions for result updates */
+.result-value {
+  transition: color 0.2s ease;
+}
+
+.result-container {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-footer {
+  margin-top: 2rem;
+  text-align: center;
+  color: white;
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .app {
+    padding: 0.5rem;
+    padding-top: 1rem;
+    justify-content: flex-start;
+  }
+
+  .app-header {
+    margin-bottom: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+
+  .app-main {
+    padding: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .swap-button {
+    align-self: center;
+    margin: 0.5rem 0;
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .result-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .result-value {
+    text-align: left;
+  }
+
+  /* Better mobile dropdown handling */
+  .select-field {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  /* Ensure dropdowns don't overflow on mobile */
+  .select-wrapper {
+    width: 100%;
+  }
+}
+
+/* Tablet and medium screens */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .app {
+    padding: 1.5rem;
+  }
+
+  .app-main {
+    max-width: 550px;
+  }
+}
+
+/* Large screens - ensure proper spacing */
+@media (min-width: 1025px) {
+  .app {
+    padding: 2rem;
+  }
+}
+
+/* Ensure dropdowns work on all screen sizes */
+@media (max-height: 700px) {
+  .app {
+    padding-top: 0.5rem;
+  }
+
+  .app-header {
+    margin-bottom: 1rem;
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+  }
+}
